@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ラブタイプ診断</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Hiragino Sans','Yu Gothic',sans-serif;background:linear-gradient(135deg,#ffeef8 0%,#ffe8f5 100%);min-height:100vh;padding:20px}
+.container{max-width:600px;margin:0 auto;background:white;border-radius:20px;padding:40px;box-shadow:0 10px 40px rgba(255,105,180,0.2)}
+h1{color:#ff69b4;text-align:center;margin-bottom:30px;font-size:28px}
+.screen{display:none}.screen.active{display:block}
+.intro{text-align:center;margin-bottom:30px;line-height:1.8;color:#333}
+.type-icons{font-size:60px;text-align:center;margin:30px 0}
+.btn{background:linear-gradient(135deg,#ff69b4 0%,#ff1493 100%);color:white;border:none;padding:20px 50px;font-size:20px;border-radius:30px;cursor:pointer;display:block;margin:20px auto;min-height:60px;min-width:200px;font-weight:bold}
+.btn:active{transform:scale(0.95)}
+.question-text{font-size:20px;color:#333;margin-bottom:20px;font-weight:bold;text-align:center}
+.options{display:flex;flex-direction:column;gap:15px}
+.option{background:#f8f8f8;border:2px solid #e0e0e0;padding:20px 25px;border-radius:10px;cursor:pointer;min-height:60px;display:flex;align-items:center}
+.option:active{background:#fff0f8;border-color:#ff69b4}
+.option.selected{background:#fff0f8;border-color:#ff69b4;font-weight:bold}
+.progress{text-align:center;color:#666;margin-bottom:20px}
+.result-container{text-align:center}
+.result-icon{font-size:80px;margin:20px 0}
+.result-type{font-size:32px;color:#ff69b4;margin:20px 0;font-weight:bold}
+.result-comment{font-size:18px;color:#333;margin:20px 0;line-height:1.8;padding:20px;background:#fff9fc;border-radius:10px}
+.note-link{display:inline-block;background:#41c9b4;color:white;padding:15px 30px;border-radius:30px;text-decoration:none;margin-top:20px}
+.restart-btn{background:linear-gradient(135deg,#9370db 0%,#8a2be2 100%);margin-top:15px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>💕 ラブタイプ診断 💕</h1>
+<div class="screen active" id="s0">
+<div class="intro">
+<p>あなたの恋愛タイプを診断します！</p>
+<div class="type-icons">🐶 👾</div>
+<p>忠犬ハチ公タイプ？<br>それとも恋愛モンスタータイプ？</p>
+<p style="margin-top:20px">さらに、溺愛系・魅惑系・堅実系・自立系の<br>4つのサブタイプも診断します</p>
+</div>
+<button class="btn" id="b0">診断スタート</button>
+</div>
+<div class="screen" id="s1">
+<div class="progress">質問 <span id="n">1</span> / 10</div>
+<div class="question-text" id="q"></div>
+<div class="options" id="o"></div>
+</div>
+<div class="screen" id="s2">
+<div class="result-container">
+<div class="result-icon" id="ri"></div>
+<div class="result-type" id="rt"></div>
+<div class="result-comment" id="rc"></div>
+<a class="note-link" id="rl" target="_blank">診断結果を詳しく見る →</a>
+<button class="btn restart-btn" id="b1">もう一度診断する</button>
+</div>
+</div>
+</div>
+<script>
+var D=[{t:"恋人との連絡頻度は？",o:[{t:"常に連絡を取り合いたい",h:2,m:0,d:2,c:0,s:0,i:0},{t:"1日数回は連絡したい",h:1,m:0,d:1,c:0,s:1,i:0},{t:"お互いのペースで適度に",h:0,m:1,d:0,c:0,s:1,i:1},{t:"必要な時だけでいい",h:0,m:2,d:0,c:0,s:0,i:2}]},{t:"デートの計画は？",o:[{t:"相手に全てお任せしたい",h:2,m:0,d:1,c:1,s:0,i:0},{t:"相手の希望を優先する",h:1,m:0,d:1,c:0,s:1,i:0},{t:"二人で相談して決める",h:0,m:1,d:0,c:0,s:2,i:1},{t:"自分で企画したい",h:0,m:2,d:0,c:1,s:0,i:2}]},{t:"恋人が忙しい時は？",o:[{t:"寂しくて待てない",h:2,m:0,d:2,c:0,s:0,i:0},{t:"待つけど連絡は欲しい",h:1,m:0,d:1,c:1,s:0,i:0},{t:"応援しながら待つ",h:1,m:1,d:0,c:0,s:2,i:1},{t:"自分の時間を楽しむ",h:0,m:2,d:0,c:0,s:1,i:2}]},{t:"恋愛での自分の立ち位置は？",o:[{t:"尽くす側でいたい",h:2,m:0,d:2,c:0,s:0,i:0},{t:"支え合いたい",h:1,m:0,d:0,c:0,s:2,i:0},{t:"対等な関係が良い",h:0,m:1,d:0,c:0,s:1,i:2},{t:"リードしたい",h:0,m:2,d:0,c:2,s:0,i:1}]},{t:"嫉妬について",o:[{t:"すぐに嫉妬してしまう",h:2,m:0,d:2,c:1,s:0,i:0},{t:"時々嫉妬する",h:1,m:0,d:1,c:1,s:1,i:0},{t:"あまり嫉妬しない",h:0,m:1,d:0,c:0,s:1,i:1},{t:"ほとんど嫉妬しない",h:0,m:2,d:0,c:0,s:0,i:2}]},{t:"恋人との距離感は？",o:[{t:"いつも一緒にいたい",h:2,m:0,d:2,c:0,s:0,i:0},{t:"頻繁に会いたい",h:1,m:0,d:1,c:1,s:1,i:0},{t:"適度な距離が心地良い",h:0,m:1,d:0,c:0,s:2,i:1},{t:"お互い自由でいたい",h:0,m:2,d:0,c:0,s:0,i:2}]},{t:"愛情表現は？",o:[{t:"言葉でたくさん伝える",h:2,m:0,d:2,c:1,s:0,i:0},{t:"行動で示す",h:1,m:0,d:1,c:0,s:2,i:0},{t:"控えめに伝える",h:0,m:1,d:0,c:1,s:1,i:1},{t:"あまり表現しない",h:0,m:2,d:0,c:0,s:0,i:2}]},{t:"喧嘩した時は？",o:[{t:"すぐに謝る",h:2,m:0,d:2,c:0,s:0,i:0},{t:"話し合って解決",h:1,m:0,d:0,c:0,s:2,i:0},{t:"冷静になる時間が必要",h:0,m:1,d:0,c:1,s:1,i:1},{t:"自分の意見を通したい",h:0,m:2,d:0,c:2,s:0,i:2}]},{t:"理想のデートは？",o:[{t:"二人きりでのんびり",h:2,m:0,d:2,c:0,s:1,i:0},{t:"お洒落なレストラン",h:0,m:1,d:0,c:2,s:1,i:0},{t:"アクティブに遊ぶ",h:0,m:2,d:0,c:1,s:0,i:1},{t:"それぞれ好きなことをする",h:0,m:2,d:0,c:0,s:0,i:2}]},{t:"恋愛における優先順位は？",o:[{t:"恋人が最優先",h:2,m:0,d:2,c:0,s:0,i:0},{t:"恋人も大事だけど他も大切",h:1,m:0,d:1,c:0,s:2,i:0},{t:"バランスを取る",h:0,m:1,d:0,c:1,s:1,i:1},{t:"自分の人生が最優先",h:0,m:2,d:0,c:0,s:0,i:2}]}];
+var R={h:{d:{i:'🐶💕',t:'忠犬ハチ公 × 溺愛系',c:'あなたは相手に一途で、愛情をたっぷり注ぐタイプ！相手を何よりも大切にし、尽くすことに喜びを感じます。その献身的な愛は、相手を幸せで包み込むでしょう。',u:'https://note.com/mira__toshikare/n/na69ed120b625?sub_rt=share_b'},c:{i:'🐶✨',t:'忠犬ハチ公 × 魅惑系',c:'あなたは一途でありながら、相手を惹きつける魅力を持っています。忠実でありながらも、相手の心を掴んで離さない特別な存在です。',u:'https://note.com/mira__toshikare/n/na69ed120b625?sub_rt=share_b'},s:{i:'🐶🏠',t:'忠犬ハチ公 × 堅実系',c:'あなたは誠実で信頼できるパートナー。一途な愛情と安定感を兼ね備え、長く続く関係を大切にします。相手にとって安心できる存在です。',u:'https://note.com/mira__toshikare/n/na69ed120b625?sub_rt=share_b'},i:{i:'🐶🌟',t:'忠犬ハチ公 × 自立系',c:'あなたは一途でありながらも、自分の軸を持っています。相手を大切にしつつ、自分自身も大切にするバランスの取れた愛し方ができます。',u:'https://note.com/mira__toshikare/n/na69ed120b625?sub_rt=share_b'}},m:{d:{i:'👾💕',t:'恋愛モンスター × 溺愛系',c:'あなたは自由奔放でありながら、愛する人には深い愛情を注ぎます。束縛は嫌いだけど、愛情表現は豊か。そのギャップが魅力的です！',u:'https://note.com/mira__toshikare/n/nca3852fb29a8?sub_rt=share_b'},c:{i:'👾✨',t:'恋愛モンスター × 魅惑系',c:'あなたは自由で魅力的！予測不可能な行動で相手を惹きつけ、いつも刺激的な関係を築きます。その神秘的な魅力で、相手を虜にします。',u:'https://note.com/mira__toshikare/n/nca3852fb29a8?sub_rt=share_b'},s:{i:'👾🏠',t:'恋愛モンスター × 堅実系',c:'あなたは自由でありながらも、大切な部分では堅実。自分のペースを保ちつつ、相手との安定した関係も築ける、バランス感覚に優れたタイプです。',u:'https://note.com/mira__toshikare/n/nca3852fb29a8?sub_rt=share_b'},i:{i:'👾🌟',t:'恋愛モンスター × 自立系',c:'あなたは究極の自立型！お互いの自由を尊重し、依存しない健全な関係を築きます。恋愛も人生も、自分らしく楽しむタイプです。',u:'https://note.com/mira__toshikare/n/nca3852fb29a8?sub_rt=share_b'}}};
+var p=0,S={h:0,m:0,d:0,c:0,s:0,i:0};
+function v(a){var b=document.querySelectorAll('.screen');for(var c=0;c<b.length;c++)b[c].classList.remove('active');document.getElementById(a).classList.add('active')}
+function st(){v('s1');sh()}
+function sh(){var a=D[p];document.getElementById('n').textContent=p+1;document.getElementById('q').textContent=a.t;var b='';for(var c=0;c<a.o.length;c++)b+='<div class="option" onclick="se('+c+')">'+a.o[c].t+'</div>';document.getElementById('o').innerHTML=b}
+function se(a){var b=document.querySelectorAll('.option');for(var c=0;c<b.length;c++)b[c].classList.remove('selected');b[a].classList.add('selected');var d=D[p].o[a];S.h+=d.h;S.m+=d.m;S.d+=d.d;S.c+=d.c;S.s+=d.s;S.i+=d.i;setTimeout(function(){p++;if(p<D.length)sh();else sr()},500)}
+function sr(){v('s2');var a=S.h>S.m?'h':'m';var b='d',c=S.d;if(S.c>c){b='c';c=S.c}if(S.s>c){b='s';c=S.s}if(S.i>c)b='i';var d=R[a][b];document.getElementById('ri').textContent=d.i;document.getElementById('rt').textContent=d.t;document.getElementById('rc').textContent=d.c;document.getElementById('rl').href=d.u}
+function rs(){p=0;S={h:0,m:0,d:0,c:0,s:0,i:0};v('s0')}
+document.getElementById('b0').onclick=st;document.getElementById('b1').onclick=rs;
+</script>
+</body>
+</html>
